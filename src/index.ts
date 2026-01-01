@@ -33,12 +33,17 @@ import {
     deleteFileNeo4j,
     listAllLighthouse,
     uploadFileLighthouse,
-    getFileLighthouse
+    getFileLighthouse,
+    listAllSupabase,
+    uploadFileSupabase,
+    getFileSupabase,
+    deleteFileSupabase
 } from "./controllers";
 
 import { dbReady } from "./database/index.js";
 import { postgresDbReady } from "./database/postgresClient.js";
 import { nativeMongoDbReady } from "./database/nativeMongoClient.js";
+import { supabaseDbReady } from "./database/supabaseClient.js";
 import client from "./neo4j/index.js";
 
 
@@ -124,6 +129,12 @@ app.post("/api/v1/listAllLighthouse", verify, listAllLighthouse);
 app.post("/api/v1/uploadFileLighthouse", verify, uploadFileLighthouse);
 app.post("/api/v1/getFileLighthouse", verify, getFileLighthouse);
 
+//supabase
+app.post("/api/v1/listAllSupabase", verify, listAllSupabase);
+app.post("/api/v1/uploadFileSupabase", verify, uploadFileSupabase);
+app.post("/api/v1/getFileSupabase", verify, getFileSupabase);
+app.post("/api/v1/deleteFileSupabase", verify, deleteFileSupabase);
+
 
 async function startServer() {
     try {
@@ -137,6 +148,7 @@ async function startServer() {
             console.log("  - MongoDB (Native): /api/v1/*Mongo");
             console.log("  - Firebase: /api/v1/*Firebase");
             console.log("  - Neo4j: /api/v1/*Neo4j");
+            console.log("  - Supabase (Prisma): /api/v1/*Supabase");
             console.log("  - AWS S3: /api/v1/*S3");
             console.log("  - Dropbox: /api/v1/*Dropbox");
             console.log("📋 Database connections are initializing in background...");

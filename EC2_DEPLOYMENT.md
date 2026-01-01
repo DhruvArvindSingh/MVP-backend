@@ -64,6 +64,38 @@ cp .env.example .env
 nano .env
 ```
 
+**Note** : Create `firebase-service-account.json` in the project root and add your Firebase service account JSON into it. You can download this JSON from Firebase Console → Project Settings → Service Accounts → "Generate new private key".
+
+
+
+```bash
+# create the file and paste the JSON key into it
+touch firebase-service-account.json
+```
+Add teh following credentials inside the firebase-service-account.json file
+```bash
+{
+  "type":
+  "project_id":
+  "private_key_id":
+  "private_key":
+  "client_email":
+  "client_id"
+  "auth_uri":
+  "token_uri":
+  "auth_provider_x509_cert_url":
+  "client_x509_cert_url":
+  "universe_domain": 
+}
+```
+```bash
+nano firebase-service-account.json
+# restrict permissions so the key is not world-readable
+chmod 600 firebase-service-account.json
+```
+
+**Security note:** Do not commit `firebase-service-account.json` to version control (add it to `.gitignore` if needed). Treat it like any other secret.
+
 
 ## 2.2 Setup Postgres Database
 

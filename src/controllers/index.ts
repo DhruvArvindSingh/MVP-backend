@@ -30,6 +30,10 @@ import deleteFileNeo4j from "./neo4j/deleteFileNeo4j";
 import listAllLighthouse from "./lighthouse/listAllLighthouse";
 import uploadFileLighthouse from "./lighthouse/uploadFileLighthouse";
 import getFileLighthouse from "./lighthouse/getFileLighthouse";
+import listAllSupabase from "./supabase/listAllSupabase";
+import uploadFileSupabase from "./supabase/uploadFileSupabase";
+import getFileSupabase from "./supabase/getFileSupabase";
+import deleteFileSupabase from "./supabase/deleteFileSupabase";
 
 export {
     checkAuth,
@@ -63,5 +67,9 @@ export {
     deleteFileNeo4j,
     listAllLighthouse,
     uploadFileLighthouse,
-    getFileLighthouse
+    getFileLighthouse,
+    listAllSupabase,
+    uploadFileSupabase,
+    getFileSupabase,
+    deleteFileSupabase
 }
